@@ -179,23 +179,23 @@ EOT
 
   type = map(object({
     default_version                      = optional(number)
-    update_default_version               = optional(bool)
-    tags_all                             = optional(map(string))
-    tags                                 = optional(map(string))
-    security_group_names                 = optional(set(string))
-    region                               = optional(string)
-    ram_disk_id                          = optional(string)
-    name_prefix                          = optional(string)
-    name                                 = optional(string)
-    key_name                             = optional(string)
-    kernel_id                            = optional(string)
-    instance_type                        = optional(string)
-    instance_initiated_shutdown_behavior = optional(string)
-    image_id                             = optional(string)
-    ebs_optimized                        = optional(string)
-    disable_api_termination              = optional(bool)
-    disable_api_stop                     = optional(bool)
     description                          = optional(string)
+    disable_api_stop                     = optional(bool)
+    disable_api_termination              = optional(bool)
+    ebs_optimized                        = optional(string)
+    image_id                             = optional(string)
+    instance_initiated_shutdown_behavior = optional(string)
+    instance_type                        = optional(string)
+    kernel_id                            = optional(string)
+    key_name                             = optional(string)
+    name                                 = optional(string)
+    name_prefix                          = optional(string)
+    ram_disk_id                          = optional(string)
+    region                               = optional(string)
+    security_group_names                 = optional(set(string))
+    tags                                 = optional(map(string))
+    tags_all                             = optional(map(string))
+    update_default_version               = optional(bool)
     user_data                            = optional(string)
     vpc_security_group_ids               = optional(set(string))
     block_device_mappings = optional(list(object({
@@ -214,84 +214,32 @@ EOT
       no_device    = optional(string)
       virtual_name = optional(string)
     })))
-    private_dns_name_options = optional(object({
-      enable_resource_name_dns_a_record    = optional(bool)
-      enable_resource_name_dns_aaaa_record = optional(bool)
-      hostname_type                        = optional(string)
-    }))
-    placement = optional(object({
-      affinity                = optional(string)
-      availability_zone       = optional(string)
-      group_id                = optional(string)
-      group_name              = optional(string)
-      host_id                 = optional(string)
-      host_resource_group_arn = optional(string)
-      partition_number        = optional(number)
-      spread_domain           = optional(string)
-      tenancy                 = optional(string)
-    }))
-    network_performance_options = optional(object({
-      bandwidth_weighting = optional(string)
-    }))
-    network_interfaces = optional(list(object({
-      associate_carrier_ip_address = optional(string)
-      associate_public_ip_address  = optional(string)
-      connection_tracking_specification = optional(object({
-        tcp_established_timeout = optional(number)
-        udp_stream_timeout      = optional(number)
-        udp_timeout             = optional(number)
+    capacity_reservation_specification = optional(object({
+      capacity_reservation_preference = optional(string)
+      capacity_reservation_target = optional(object({
+        capacity_reservation_id                 = optional(string)
+        capacity_reservation_resource_group_arn = optional(string)
       }))
-      delete_on_termination = optional(string)
-      description           = optional(string)
-      device_index          = optional(number)
-      ena_queue_count       = optional(number)
-      ena_srd_specification = optional(object({
-        ena_srd_enabled = optional(bool)
-        ena_srd_udp_specification = optional(object({
-          ena_srd_udp_enabled = optional(bool)
-        }))
-      }))
-      interface_type       = optional(string)
-      ipv4_address_count   = optional(number)
-      ipv4_addresses       = optional(set(string))
-      ipv4_prefix_count    = optional(number)
-      ipv4_prefixes        = optional(set(string))
-      ipv6_address_count   = optional(number)
-      ipv6_addresses       = optional(set(string))
-      ipv6_prefix_count    = optional(number)
-      ipv6_prefixes        = optional(set(string))
-      network_card_index   = optional(number)
-      network_interface_id = optional(string)
-      primary_ipv6         = optional(string)
-      private_ip_address   = optional(string)
-      security_groups      = optional(set(string))
-      subnet_id            = optional(string)
-    })))
-    monitoring = optional(object({
+    }))
+    cpu_options = optional(object({
+      amd_sev_snp           = optional(string)
+      core_count            = optional(number)
+      nested_virtualization = optional(string)
+      threads_per_core      = optional(number)
+    }))
+    credit_specification = optional(object({
+      cpu_credits = optional(string)
+    }))
+    enclave_options = optional(object({
       enabled = optional(bool)
     }))
-    metadata_options = optional(object({
-      http_endpoint               = optional(string)
-      http_protocol_ipv6          = optional(string)
-      http_put_response_hop_limit = optional(number)
-      http_tokens                 = optional(string)
-      instance_metadata_tags      = optional(string)
+    hibernation_options = optional(object({
+      configured = bool
     }))
-    maintenance_options = optional(object({
-      auto_recovery = optional(string)
+    iam_instance_profile = optional(object({
+      arn  = optional(string)
+      name = optional(string)
     }))
-    secondary_interfaces = optional(list(object({
-      delete_on_termination    = optional(bool)
-      device_index             = optional(number)
-      interface_type           = optional(string)
-      network_card_index       = optional(number)
-      private_ip_address_count = optional(number)
-      private_ip_addresses     = optional(set(string))
-      secondary_subnet_id      = optional(string)
-    })))
-    license_specification = optional(list(object({
-      license_configuration_arn = string
-    })))
     instance_market_options = optional(object({
       market_type = optional(string)
       spot_options = optional(object({
@@ -300,32 +248,6 @@ EOT
         max_price                      = optional(string)
         spot_instance_type             = optional(string)
         valid_until                    = optional(string)
-      }))
-    }))
-    iam_instance_profile = optional(object({
-      arn  = optional(string)
-      name = optional(string)
-    }))
-    hibernation_options = optional(object({
-      configured = bool
-    }))
-    enclave_options = optional(object({
-      enabled = optional(bool)
-    }))
-    credit_specification = optional(object({
-      cpu_credits = optional(string)
-    }))
-    cpu_options = optional(object({
-      amd_sev_snp           = optional(string)
-      core_count            = optional(number)
-      nested_virtualization = optional(string)
-      threads_per_core      = optional(number)
-    }))
-    capacity_reservation_specification = optional(object({
-      capacity_reservation_preference = optional(string)
-      capacity_reservation_target = optional(object({
-        capacity_reservation_id                 = optional(string)
-        capacity_reservation_resource_group_arn = optional(string)
       }))
     }))
     instance_requirements = optional(object({
@@ -381,6 +303,84 @@ EOT
         min = number
       })
     }))
+    license_specification = optional(list(object({
+      license_configuration_arn = string
+    })))
+    maintenance_options = optional(object({
+      auto_recovery = optional(string)
+    }))
+    metadata_options = optional(object({
+      http_endpoint               = optional(string)
+      http_protocol_ipv6          = optional(string)
+      http_put_response_hop_limit = optional(number)
+      http_tokens                 = optional(string)
+      instance_metadata_tags      = optional(string)
+    }))
+    monitoring = optional(object({
+      enabled = optional(bool)
+    }))
+    network_interfaces = optional(list(object({
+      associate_carrier_ip_address = optional(string)
+      associate_public_ip_address  = optional(string)
+      connection_tracking_specification = optional(object({
+        tcp_established_timeout = optional(number)
+        udp_stream_timeout      = optional(number)
+        udp_timeout             = optional(number)
+      }))
+      delete_on_termination = optional(string)
+      description           = optional(string)
+      device_index          = optional(number)
+      ena_queue_count       = optional(number)
+      ena_srd_specification = optional(object({
+        ena_srd_enabled = optional(bool)
+        ena_srd_udp_specification = optional(object({
+          ena_srd_udp_enabled = optional(bool)
+        }))
+      }))
+      interface_type       = optional(string)
+      ipv4_address_count   = optional(number)
+      ipv4_addresses       = optional(set(string))
+      ipv4_prefix_count    = optional(number)
+      ipv4_prefixes        = optional(set(string))
+      ipv6_address_count   = optional(number)
+      ipv6_addresses       = optional(set(string))
+      ipv6_prefix_count    = optional(number)
+      ipv6_prefixes        = optional(set(string))
+      network_card_index   = optional(number)
+      network_interface_id = optional(string)
+      primary_ipv6         = optional(string)
+      private_ip_address   = optional(string)
+      security_groups      = optional(set(string))
+      subnet_id            = optional(string)
+    })))
+    network_performance_options = optional(object({
+      bandwidth_weighting = optional(string)
+    }))
+    placement = optional(object({
+      affinity                = optional(string)
+      availability_zone       = optional(string)
+      group_id                = optional(string)
+      group_name              = optional(string)
+      host_id                 = optional(string)
+      host_resource_group_arn = optional(string)
+      partition_number        = optional(number)
+      spread_domain           = optional(string)
+      tenancy                 = optional(string)
+    }))
+    private_dns_name_options = optional(object({
+      enable_resource_name_dns_a_record    = optional(bool)
+      enable_resource_name_dns_aaaa_record = optional(bool)
+      hostname_type                        = optional(string)
+    }))
+    secondary_interfaces = optional(list(object({
+      delete_on_termination    = optional(bool)
+      device_index             = optional(number)
+      interface_type           = optional(string)
+      network_card_index       = optional(number)
+      private_ip_address_count = optional(number)
+      private_ip_addresses     = optional(set(string))
+      secondary_subnet_id      = optional(string)
+    })))
     tag_specifications = optional(list(object({
       resource_type = optional(string)
       tags          = optional(map(string))
@@ -393,6 +393,14 @@ EOT
       )
     ])
     error_message = "must be between 100 and 300"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.launch_templates : (
+        v.credit_specification == null || (v.credit_specification.cpu_credits == null || (contains(["standard", "unlimited"], v.credit_specification.cpu_credits)))
+      )
+    ])
+    error_message = "must be one of: \"standard\", \"unlimited\""
   }
   validation {
     condition = alltrue([
@@ -472,8 +480,8 @@ EOT
         v.network_interfaces == null || alltrue([for item in v.network_interfaces : (item.interface_type == null || (contains(["efa", "efa-only", "interface"], item.interface_type)))])
       )
     ])
-    error_message = "must be one of: efa, efa-only, interface"
+    error_message = "must be one of: \"efa\", \"efa-only\", \"interface\""
   }
-  # Note: 75 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 74 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
